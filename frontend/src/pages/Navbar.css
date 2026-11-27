@@ -1,0 +1,53 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px; /* Increased padding */
+    background-color: #004080; /* Deep blue color */
+    color: white;
+    font-size: 1.2rem; /* Bigger text */
+  }
+  
+  .nav-link {
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #ffd700; /* Gold on hover */
+  }
+  
+  .nav-button {
+    background-color: #0066cc;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    margin: 0 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .nav-button:hover {
+    background-color: #005bb5;
+  }
+  
+  .logout {
+    background-color: #cc0000;
+  }
+  
+  .logout:hover {
+    background-color: #990000;
+  }
+  
+  .shop-name {
+    margin-left: 30px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffcc00;
+  }
+  

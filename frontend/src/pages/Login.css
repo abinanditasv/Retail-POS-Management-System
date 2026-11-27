@@ -1,0 +1,43 @@
+.rlog-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.rlog-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.rlog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rlog-input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.rlog-button {
+  padding: 12px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.rlog-button:hover {
+  background-color: #218838;
+}

@@ -1,0 +1,144 @@
+/* Billing Component Styles */
+.bill-container {
+  text-align: center;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: black !important; /* Force 'Billing' text to be black */
+}
+
+.bill-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  color: black; /* Make input, select, and button text black */
+}
+
+input::placeholder {
+  color: #000000; /* Keep placeholder text a lighter color */
+}
+
+input[type="number"] {
+  width: 100%;
+}
+
+select {
+  width: 100%;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+#bill-receipt {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  color: black; /* Ensure text inside the bill receipt is black */
+}
+
+#bill-receipt h3 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: black; /* Make bill receipt heading text black */
+}
+
+#bill-receipt p {
+  font-size: 1rem;
+  margin: 5px 0;
+  color: black; /* Make bill receipt paragraph text black */
+}
+
+#bill-receipt hr {
+  margin: 15px 0;
+  border-color: black; /* Make the horizontal rule black */
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  color: black; /* Make table text black */
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+  color: black; /* Make table header and cell text black */
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  color: black; /* Make table header text black */
+}
+
+h4 {
+  font-size: 1.1rem;
+  margin-top: 10px;
+  color: black; /* Make the heading 4 text black */
+}
+
+#bill-receipt button {
+  background-color: #2196F3;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#bill-receipt button:hover {
+  background-color: #1976D2;
+}
+
+/* Add unique print style */
+@media print {
+  #bill-receipt {
+    color: black !important; /* Make all text black */
+    background-color: white !important; /* Ensure white background for printing */
+  }
+
+  /* Ensure text color is black for all text inside #bill-receipt */
+  #bill-receipt * {
+    color: black !important;
+  }
+
+  /* Other print styles to ensure it looks good */
+  #bill-receipt hr {
+    border-color: black !important;
+  }
+
+  table,
+  th,
+  td {
+    border: 1px solid black !important;
+  }
+}

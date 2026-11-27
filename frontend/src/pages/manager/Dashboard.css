@@ -1,0 +1,56 @@
+/* Dashboard Container */
+.dashboard-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  /* Dashboard Title */
+  .dashboard-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  
+  /* List Styling */
+  .dashboard-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .dashboard-list li {
+    margin: 15px 0;
+  }
+  
+  /* Links Styling */
+  .dashboard-link {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: #007bff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effect */
+  .dashboard-link:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 600px) {
+    .dashboard-container {
+      width: 90%;
+    }
+  
+    .dashboard-link {
+      font-size: 14px;
+    }
+  }
+  

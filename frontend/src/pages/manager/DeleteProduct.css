@@ -1,0 +1,62 @@
+/* Container Styling */
+.delete-product-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #f4f4f4;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  /* Title */
+  .delete-product-title {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 15px;
+  }
+  
+  /* Dropdown Styling */
+  .product-select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  
+  .product-select:focus {
+    border-color: #ff3333;
+  }
+  
+  /* Delete Button */
+  .delete-btn {
+    background: #ff3333;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 15px;
+  }
+  
+  .delete-btn:hover {
+    background: #cc0000;
+  }
+  
+  /* Responsive */
+  @media (max-width: 500px) {
+    .delete-product-container {
+      width: 90%;
+    }
+  
+    .product-select {
+      font-size: 14px;
+    }
+  }
+  

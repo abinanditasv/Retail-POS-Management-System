@@ -1,0 +1,117 @@
+.sales-report-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .sales-report-container h2 {
+    color: #000000;
+  }
+  
+  /* Style for the form */
+  .sales-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 20px;
+
+  }
+  
+  .sales-form label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* Date input field styling */
+  .sales-form input[type="date"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #28a745; /* Green border */
+    border-radius: 5px;
+    background-color: #e8f5e9; /* Light green background */
+    transition: all 0.3s ease;
+    color: #155724; /* Dark green text */
+  }
+  
+  .sales-form input[type="date"]:focus {
+    border-color: #218838;
+    outline: none;
+    background-color: #d4edda;
+  }
+  
+  /* Button Styling */
+  button {
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  button:hover {
+    background: #0056b3;
+  }
+  
+  /* Report Section */
+  .report-section {
+    margin-top: 20px;
+  }
+  
+  /* Shop name styling */
+  .report-section h3 {
+    font-size: 20px;
+    color: #007bff;
+  }
+  
+  /* Shop address styling */
+  .report-section p {
+    font-size: 16px;
+    color: #6c757d; /* Gray color */
+    font-weight: bold;
+  }
+  
+  /* Style for date range */
+  .report-section p:nth-child(3) {
+    color: #dc3545; /* Red color for date */
+    font-weight: bold;
+  }
+  
+  /* Table styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+    border-radius: 5px;
+  }
+  
+  th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+  
+  th {
+    background: #007bff;
+    color: white;
+  }
+  
+  tr:nth-child(even) {
+    background: #f2f2f2;
+  }
+  
+  .no-data {
+    color: red;
+    font-weight: bold;
+  }
+  

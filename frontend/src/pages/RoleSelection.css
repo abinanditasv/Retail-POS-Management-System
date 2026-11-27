@@ -1,0 +1,65 @@
+.rsec-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.rsec-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.rsec-label {
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: block;
+  color: #333;
+}
+
+.rsec-dropdown {
+  padding: 10px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.rsec-button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rsec-login-button,
+.rsec-create-button {
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.rsec-login-button {
+  background-color: #007bff;
+  color: white;
+}
+
+.rsec-login-button:hover {
+  background-color: #0056b3;
+}
+
+.rsec-create-button {
+  background-color: #28a745;
+  color: white;
+}
+
+.rsec-create-button:hover {
+  background-color: #218838;
+}
