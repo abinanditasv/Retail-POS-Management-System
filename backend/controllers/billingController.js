@@ -1,73 +1,174 @@
-const Billing = require("../models/Bill");
+
+const mongoose = require("mongoose");
+const Bill = require("../models/Bill");
 const Product = require("../models/Product");
 const Shop = require("../models/Shop");
-const mongoose = require("mongoose");
 
 exports.processBilling = async (req, res) => {
-  try {
-    // Destructuring to extract fields from the request body
-    const { customerName, customerMobile, productNameOrBarcode, quantity, paymentMethod, shopId } = req.body;
+  const updatedProducts = [];
 
-    console.log("Received billing request:", req.body); // Debugging
+  try {
+    const {
+      customerName,
+      customerPhone,
+      shopId,
+      products,
+      paymentMethod,
+    } = req.body || {};
+
+    // Validate the exact fields sent by the frontend
+    const missingFields = [];
+
+    if (typeof customerName !== "string" || !customerName.trim()) {
+      missingFields.push("customerName");
+    }
+
+    if (typeof customerPhone !== "string" || !customerPhone.trim()) {
+      missingFields.push("customerPhone");
+    }
+
+    if (!shopId) missingFields.push("shopId");
+
+    if (!Array.isArray(products) || products.length === 0) {
+      missingFields.push("products");
+    }
+
+    if (typeof paymentMethod !== "string" || !paymentMethod.trim()) {
+      missingFields.push("paymentMethod");
+    }
+
+    if (missingFields.length > 0) {
+      return res.status(400).json({
+        error: "Missing or invalid billing details",
+        missingFields,
+      });
+    }
 
     if (!mongoose.Types.ObjectId.isValid(shopId)) {
-      return res.status(400).json({ error: "Invalid shopId format" });
+      return res.status(400).json({
+        error: "Invalid shop ID",
+      });
     }
 
-    // Find the shop details
+    // Confirm that the shop exists
     const shop = await Shop.findById(shopId);
+
     if (!shop) {
-      return res.status(404).json({ error: "Shop not found" });
+      return res.status(404).json({
+        error: "Shop not found. Please log in again.",
+      });
     }
 
-    // Find the product within the same shop
-    const product = await Product.findOne({
-      $or: [{ name: productNameOrBarcode }, { barcode: productNameOrBarcode }],
+    const billProducts = [];
+    let totalAmount = 0;
+
+    // Validate and update each product's stock
+    for (const item of products) {
+      if (
+        !item.productId ||
+        !mongoose.Types.ObjectId.isValid(item.productId) ||
+        !Number.isInteger(Number(item.quantity)) ||
+        Number(item.quantity) < 1
+      ) {
+        throw new Error("Invalid product ID or quantity.");
+      }
+
+      const quantity = Number(item.quantity);
+
+      const product = await Product.findOne({
+        _id: item.productId,
+        shopId,
+      });
+
+      if (!product) {
+        throw new Error("A selected product was not found in this shop.");
+      }
+
+      if (product.quantity < quantity) {
+        throw new Error(
+          `Insufficient stock for ${product.name}. Available: ${product.quantity}`
+        );
+      }
+
+      // Reduce stock only if enough stock is still available
+      const updatedProduct = await Product.findOneAndUpdate(
+        {
+          _id: item.productId,
+          shopId,
+          quantity: { $gte: quantity },
+        },
+        {
+          $inc: { quantity: -quantity },
+        },
+        { new: true }
+      );
+
+      if (!updatedProduct) {
+        throw new Error(
+          `Stock changed for ${product.name}. Please try again.`
+        );
+      }
+
+      updatedProducts.push({
+        productId: product._id,
+        quantity,
+      });
+
+      const price = Number(product.price);
+      const lineTotal = price * quantity;
+
+      billProducts.push({
+        name: product.name,
+        quantity,
+        price,
+      });
+
+      totalAmount += lineTotal;
+    }
+
+    // Save the bill
+    const bill = new Bill({
+      customerName: customerName.trim(),
+      customerPhone: customerPhone.trim(),
+      products: billProducts,
+      totalAmount,
+      paymentMethod: paymentMethod.trim(),
       shopId,
     });
 
-    if (!product) {
-      return res.status(404).json({ error: "Product not found in this shop" });
-    }
+    await bill.save();
 
-    // Check if enough quantity is available
-    if (product.quantity < quantity) {
-      return res.status(400).json({ error: "Insufficient stock" });
-    }
-
-    // Calculate total amount
-    const totalAmount = product.price * quantity;
-
-    // Create a new billing record
-    const newBilling = new Billing({
-      customerName,
-      customerPhone: customerMobile, // Use customerMobile here
-      products: [{ name: product.name, quantity, price: product.price }],
-      totalAmount,
-      paymentMethod,
-      shopId,
+    return res.status(201).json({
+      success: true,
+      message: "Bill generated successfully",
+      billNumber: bill._id,
+      shopName: shop.shopName,
+      shopAddress: shop.address,
+      customerName: bill.customerName,
+      customerPhone: bill.customerPhone,
+      products: bill.products,
+      totalAmount: bill.totalAmount,
+      paymentMethod: bill.paymentMethod,
+      createdAt: bill.createdAt,
     });
 
-    await newBilling.save();
-
-    // Reduce product quantity
-    product.quantity -= quantity;
-    await product.save();
-
-    // Send response back with the billing details
-    res.json({
-      billNumber: newBilling._id,
-      shopName: shop.shopName || "Unknown Shop",  // Ensure shop name is included
-      shopAddress: shop.address || "Unknown Address", 
-      customerName,
-      customerMobile,
-      products: [{ name: product.name, quantity, price: product.price }],
-      totalAmount,
-      paymentMethod,
-      createdAt: newBilling.createdAt,
-    });
   } catch (error) {
-    console.error("Billing Error:", error);
-    res.status(500).json({ error: error.message });
+    console.error("BILLING CONTROLLER ERROR:", error);
+
+    // Restore stock if billing failed after stock was reduced
+    for (const item of updatedProducts) {
+      try {
+        await Product.updateOne(
+          { _id: item.productId },
+          { $inc: { quantity: item.quantity } }
+        );
+      } catch (rollbackError) {
+        console.error("STOCK RESTORE ERROR:", rollbackError);
+      }
+    }
+
+    return res.status(400).json({
+      error: error.message || "Unable to process billing",
+    });
   }
 };

@@ -1,0 +1,51 @@
+
+.panel-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.panel-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.panel-sidebar .sidebar {
+  width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.panel-sidebar.collapsed {
+  width: 0;
+  overflow: hidden;
+}
+
+.panel-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-content {
+  padding: 28px;
+  min-height: calc(100vh - 75px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .panel-sidebar {
+    position: fixed;
+    z-index: 1000;
+    height: 100vh;
+  }
+
+  .panel-sidebar.collapsed {
+    width: 0;
+  }
+
+  .panel-content {
+    padding: 15px;
+  }
+}
